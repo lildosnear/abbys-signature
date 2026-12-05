@@ -1,17 +1,28 @@
 # Abby's Signature — Nail Salon Website
 
-Website for **Abby's Signature**, a nail salon in Lagos, Nigeria.
+Website for **Abby's Signature**, a nail salon in Lagos, Nigeria — built with **React + Vite**.
 
-Blush & Gold design: script wordmark, full service menu with ₦ prices and durations, style gallery, about section, group/bridal bookings, FAQ, and a booking form that hands off to WhatsApp.
+Blush & Gold design: script wordmark, full service menu with ₦ prices and durations, style gallery with lightbox, about section, group/bridal bookings, FAQ, and a booking form that hands off to WhatsApp (plus a floating WhatsApp button).
 
-## Files
+## Run it
 
-- `index.html` — the complete site as one self-contained file (all images and styles inlined). Open it in any browser, or serve the repo with GitHub Pages.
+```bash
+npm install
+npm run dev      # local development
+npm run build    # production build into dist/
+npm run preview  # preview the production build
+```
+
+## Structure
+
+- `src/data/site.js` — all site content in one place: the WhatsApp number, the full service menu, gallery and FAQs. Edit content here.
+- `src/components/` — Header, Hero, Services, Gallery, BookingForm, Sections (About, Groups, FAQ, Footer).
+- `public/images/` — site photography.
 
 ## Draft status
 
 This is a **draft** build:
 
-- WhatsApp buttons use a placeholder number until Abby's real number is added.
+- WhatsApp buttons use a placeholder number (`WHATSAPP_NUMBER` at the top of `src/data/site.js`) until Abby's real number is added.
 - Menu prices are benchmark draft rates, to be confirmed by Abby.
 - Gallery photos are style-inspiration images until Abby's own portfolio photos are ready.
