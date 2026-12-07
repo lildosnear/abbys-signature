@@ -1,4 +1,4 @@
-// ─── Abby's Signature — site settings ────────────────────────────────────────
+// ─── Abby's Signatures — site settings ────────────────────────────────────────
 // The salon's real WhatsApp number (country code first, no + or spaces).
 // Every booking button on the site uses this one constant.
 export const WHATSAPP_NUMBER = '2349038784210'
@@ -8,7 +8,7 @@ export const SALON_ADDRESS = '37, Oluwaga Bustop, Ayobo, Lagos State, Nigeria'
 export const waLink = (message) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
 
-export const DEFAULT_WA_MESSAGE = "Hi Abby's Signature! I'd like to book an appointment."
+export const DEFAULT_WA_MESSAGE = "Hi Abby's Signatures! I'd like to book an appointment."
 
 // ─── Service menu ────────────────────────────────────────────────────────────
 // Abby's real menu and prices, supplied 2026-12-07.
@@ -87,7 +87,7 @@ export const FAQS = [
   },
   {
     q: 'What happens if I arrive late?',
-    a: 'A 15 to 20 minute grace period is allowed for all appointments. Clients arriving after the grace period will incur an additional ₦5,000 lateness fee. Please endeavour to arrive on time to avoid extra charges and disruptions to other bookings. Thank you for choosing Abby’s Signature.',
+    a: 'A 15 to 20 minute grace period is allowed for all appointments. Clients arriving after the grace period will incur an additional ₦5,000 lateness fee. Please endeavour to arrive on time to avoid extra charges and disruptions to other bookings. Thank you for choosing Abby’s Signatures.',
   },
   {
     q: 'How long does a full set take?',

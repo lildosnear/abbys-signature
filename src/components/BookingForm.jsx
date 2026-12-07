@@ -10,7 +10,7 @@ export default function BookingForm({ selectedService, onServiceChange, status }
 
   const buildMessage = () => {
     const lines = [
-      "Hi Abby's Signature! I'd like to book an appointment.",
+      "Hi Abby's Signatures! I'd like to book an appointment.",
       '',
       `Name: ${form.name}`,
       `Service: ${selectedService || 'Not chosen yet'}`,

@@ -28,7 +28,7 @@ export default function Hero() {
           </div>
         </div>
         <div className="hero-photo">
-          <img src="/images/img-1.png" alt="Fresh blush manicure at Abby's Signature" />
+          <img src="/images/img-1.png" alt="Fresh blush manicure at Abby's Signatures" />
         </div>
       </section>
       <section className="pillars">

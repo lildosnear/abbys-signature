@@ -14,7 +14,7 @@ export default function Header() {
   return (
     <header className="site-header">
       <a className="wordmark" href="#top" onClick={() => setOpen(false)}>
-        Abby&rsquo;s <span>Signature</span>
+        Abby&rsquo;s <span>Signatures</span>
       </a>
       <button
         className="menu-toggle"

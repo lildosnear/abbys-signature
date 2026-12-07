@@ -1,6 +1,6 @@
-# Abby's Signature — Nail Salon Website
+# Abby's Signatures — Nail Salon Website
 
-Website for **Abby's Signature**, a nail salon in Lagos, Nigeria — built with **React + Vite**.
+Website for **Abby's Signatures**, a nail salon in Lagos, Nigeria — built with **React + Vite**.
 
 Blush & Gold design: script wordmark, full service menu with ₦ prices and durations, style gallery with lightbox, about section, group/bridal bookings, FAQ, and a booking form that hands off to WhatsApp (plus a floating WhatsApp button).
 

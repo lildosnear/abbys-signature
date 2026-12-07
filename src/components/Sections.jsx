@@ -4,13 +4,13 @@ export function About() {
   return (
     <section className="section about" id="about">
       <div className="about-photo">
-        <img src="/images/img-8.jpg" alt="Inside Abby's Signature salon" />
+        <img src="/images/img-8.jpg" alt="Inside Abby's Signatures salon" />
       </div>
       <div className="about-copy">
         <p className="eyebrow">Our Story</p>
         <h2 className="section-title left">A signature is personal. So are your nails.</h2>
         <p>
-          Abby&rsquo;s Signature began with a simple belief: a nail appointment should never feel
+          Abby&rsquo;s Signatures began with a simple belief: a nail appointment should never feel
           rushed or ordinary. Every set that leaves the salon carries a name — Abby&rsquo;s — and
           that means clean tools, honest prices and work finished with pride.
         </p>
@@ -34,7 +34,7 @@ export function Groups() {
       </p>
       <a
         className="btn btn-light"
-        href={waLink("Hi Abby's Signature! I'd like to plan a group / bridal booking.")}
+        href={waLink("Hi Abby's Signatures! I'd like to plan a group / bridal booking.")}
         target="_blank"
         rel="noreferrer"
       >
@@ -65,7 +65,7 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <p className="wordmark light">
-        Abby&rsquo;s <span>Signature</span>
+        Abby&rsquo;s <span>Signatures</span>
       </p>
       <p>37, Oluwaga Bustop, Ayobo, Lagos State, Nigeria · Bookings and enquiries on WhatsApp.</p>
       <nav className="footer-nav">
@@ -74,7 +74,7 @@ export function Footer() {
         <a href="#about">About</a>
         <a href="#book">Book</a>
       </nav>
-      <p className="footer-note">© {new Date().getFullYear()} Abby&rsquo;s Signature. All rights reserved.</p>
+      <p className="footer-note">© {new Date().getFullYear()} Abby&rsquo;s Signatures. All rights reserved.</p>
     </footer>
   )
 }
@@ -86,7 +86,7 @@ export function WhatsAppFloat() {
       href={waLink(DEFAULT_WA_MESSAGE)}
       target="_blank"
       rel="noreferrer"
-      aria-label="Chat with Abby's Signature on WhatsApp"
+      aria-label="Chat with Abby's Signatures on WhatsApp"
     >
       WhatsApp
     </a>
