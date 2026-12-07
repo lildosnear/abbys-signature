@@ -8,7 +8,21 @@ export const SALON_ADDRESS = '37, Oluwaga Bustop, Ayobo, Lagos State, Nigeria'
 export const waLink = (message) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
 
+// Public-folder asset path that respects the site base (/abbys-signature/ on
+// GitHub Pages, / in local dev).
+export const asset = (path) => `${import.meta.env.BASE_URL}${path}`
+
 export const DEFAULT_WA_MESSAGE = "Hi Abby's Signatures! I'd like to book an appointment."
+
+// ─── Social links ────────────────────────────────────────────────────────────
+// TODO(Abby): paste the real profile links here when Desmond sends them.
+// Until then the footer icons for these three are placeholders (they render
+// but do not navigate). WhatsApp needs no entry — it uses WHATSAPP_NUMBER.
+export const SOCIAL_LINKS = {
+  tiktok: '',
+  instagram: '',
+  facebook: '',
+}
 
 // ─── Service menu ────────────────────────────────────────────────────────────
 // Abby's real menu and prices, supplied 2026-12-07.
@@ -62,14 +76,15 @@ export const ALL_SERVICES = SERVICE_CATEGORIES.flatMap((c) => c.services)
 export const formatPrice = (s) => `${s.from ? 'from ' : ''}₦${s.price.toLocaleString('en-NG')}`
 
 // ─── Gallery ─────────────────────────────────────────────────────────────────
-// Style-inspiration imagery for the draft — replace with Abby's own portfolio.
+// Abby's real work. More photos (and videos) can be added here — give a video
+// entry type: 'video' with an mp4 src when they arrive.
 export const GALLERY = [
-  { src: '/images/img-2.jpg', caption: 'Soft glam sets' },
-  { src: '/images/img-3.jpg', caption: 'Blush tones' },
-  { src: '/images/img-4.jpg', caption: 'Clean & classic' },
-  { src: '/images/img-5.png', caption: 'Salon details' },
-  { src: '/images/img-6.jpg', caption: 'French finish' },
-  { src: '/images/img-7.png', caption: 'Natural pink' },
+  { type: 'image', src: 'images/work-1.jpg', caption: 'Cherry Pop Stiletto Set' },
+  { type: 'image', src: 'images/work-2.jpg', caption: 'Classic Pink French Set' },
+  { type: 'image', src: 'images/work-3.jpg', caption: 'Pink Chrome Set' },
+  { type: 'image', src: 'images/work-4.jpg', caption: 'Bloom & Zebra Art Set' },
+  { type: 'image', src: 'images/work-5.jpg', caption: 'Lemon Polka Dot French Set' },
+  { type: 'image', src: 'images/work-6.jpg', caption: 'French Pedicure' },
 ]
 
 export const FAQS = [

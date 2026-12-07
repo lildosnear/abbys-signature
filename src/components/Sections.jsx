@@ -1,10 +1,30 @@
-import { FAQS, waLink, DEFAULT_WA_MESSAGE } from '../data/site.js'
+import { siWhatsapp, siTiktok, siInstagram, siFacebook } from 'simple-icons'
+import { FAQS, waLink, DEFAULT_WA_MESSAGE, SOCIAL_LINKS, asset } from '../data/site.js'
+
+function SocialIcon({ icon, label, href }) {
+  const isPlaceholder = !href || href === '#'
+  return (
+    <a
+      className="social-btn"
+      href={isPlaceholder ? '#' : href}
+      target={isPlaceholder ? undefined : '_blank'}
+      rel={isPlaceholder ? undefined : 'noreferrer'}
+      aria-label={label}
+      title={isPlaceholder ? `${label} — link coming soon` : label}
+      onClick={isPlaceholder ? (e) => e.preventDefault() : undefined}
+    >
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+        <path d={icon.path} />
+      </svg>
+    </a>
+  )
+}
 
 export function About() {
   return (
     <section className="section about" id="about">
       <div className="about-photo">
-        <img src="/images/img-8.jpg" alt="Inside Abby's Signatures salon" />
+        <img src={asset('images/work-3.jpg')} alt="Pink chrome set at Abby's Signatures" />
       </div>
       <div className="about-copy">
         <p className="eyebrow">Our Story</p>
@@ -64,10 +84,16 @@ export function Faq() {
 export function Footer() {
   return (
     <footer className="site-footer">
-      <p className="wordmark light">
-        Abby&rsquo;s <span>Signatures</span>
-      </p>
+      <div className="footer-logo">
+        <img src={asset('images/logo.png')} alt="Abby's Signatures — Nail Salon" />
+      </div>
       <p>37, Oluwaga Bustop, Ayobo, Lagos State, Nigeria · Bookings and enquiries on WhatsApp.</p>
+      <div className="socials">
+        <SocialIcon icon={siWhatsapp} label="Abby's Signatures on WhatsApp" href={waLink(DEFAULT_WA_MESSAGE)} />
+        <SocialIcon icon={siTiktok} label="Abby's Signatures on TikTok" href={SOCIAL_LINKS.tiktok} />
+        <SocialIcon icon={siInstagram} label="Abby's Signatures on Instagram" href={SOCIAL_LINKS.instagram} />
+        <SocialIcon icon={siFacebook} label="Abby's Signatures on Facebook" href={SOCIAL_LINKS.facebook} />
+      </div>
       <nav className="footer-nav">
         <a href="#services">Services</a>
         <a href="#gallery">Gallery</a>

@@ -1,4 +1,5 @@
-import { waLink, DEFAULT_WA_MESSAGE } from '../data/site.js'
+import { useRef } from 'react'
+import { waLink, DEFAULT_WA_MESSAGE, asset } from '../data/site.js'
 
 const PILLARS = [
   { title: 'Hygiene First', text: 'Tools sterilised to medical grade, single-use files — clean is non-negotiable.' },
@@ -8,6 +9,20 @@ const PILLARS = [
 ]
 
 export default function Hero() {
+  const photoRef = useRef(null)
+
+  const tilt = (e) => {
+    const el = photoRef.current
+    if (!el) return
+    const r = el.getBoundingClientRect()
+    const px = (e.clientX - r.left) / r.width - 0.5
+    const py = (e.clientY - r.top) / r.height - 0.5
+    el.style.transform = `perspective(1100px) rotateY(${px * 10}deg) rotateX(${-py * 10}deg)`
+  }
+  const untilt = () => {
+    if (photoRef.current) photoRef.current.style.transform = ''
+  }
+
   return (
     <>
       <section className="hero" id="top">
@@ -27,8 +42,8 @@ export default function Hero() {
             </a>
           </div>
         </div>
-        <div className="hero-photo">
-          <img src="/images/img-1.png" alt="Fresh blush manicure at Abby's Signatures" />
+        <div className="hero-photo" ref={photoRef} onMouseMove={tilt} onMouseLeave={untilt}>
+          <img src={asset('images/work-1.jpg')} alt="Cherry pop stiletto set by Abby's Signatures" />
         </div>
       </section>
       <section className="pillars">

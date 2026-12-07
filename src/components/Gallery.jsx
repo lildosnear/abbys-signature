@@ -1,5 +1,34 @@
 import { useState } from 'react'
-import { GALLERY } from '../data/site.js'
+import { GALLERY, asset } from '../data/site.js'
+
+function TiltItem({ item, onOpen }) {
+  const [style, setStyle] = useState({})
+
+  const onMove = (e) => {
+    const r = e.currentTarget.getBoundingClientRect()
+    const px = (e.clientX - r.left) / r.width
+    const py = (e.clientY - r.top) / r.height
+    setStyle({
+      transform: `perspective(850px) rotateY(${(px - 0.5) * 14}deg) rotateX(${(0.5 - py) * 14}deg) scale(1.03)`,
+      '--mx': `${px * 100}%`,
+      '--my': `${py * 100}%`,
+    })
+  }
+  const onLeave = () => setStyle({})
+
+  return (
+    <button
+      className="gallery-item"
+      style={style}
+      onMouseMove={onMove}
+      onMouseLeave={onLeave}
+      onClick={() => onOpen(item)}
+    >
+      <img src={asset(item.src)} alt={item.caption} loading="lazy" />
+      <span>{item.caption}</span>
+    </button>
+  )
+}
 
 export default function Gallery() {
   const [selected, setSelected] = useState(null)
@@ -7,22 +36,19 @@ export default function Gallery() {
   return (
     <section className="section gallery-section" id="gallery">
       <p className="eyebrow center">The Work</p>
-      <h2 className="section-title">Style Gallery</h2>
-      <p className="section-sub">Style inspiration for your next set — tap any photo to enlarge.</p>
+      <h2 className="section-title">Recent Work</h2>
+      <p className="section-sub">Real sets by Abby — hover to feel the depth, tap any photo to enlarge.</p>
 
       <div className="gallery-grid">
         {GALLERY.map((g) => (
-          <button className="gallery-item" key={g.src} onClick={() => setSelected(g)}>
-            <img src={g.src} alt={g.caption} loading="lazy" />
-            <span>{g.caption}</span>
-          </button>
+          <TiltItem key={g.src} item={g} onOpen={setSelected} />
         ))}
       </div>
 
       {selected && (
         <div className="lightbox" onClick={() => setSelected(null)} role="dialog" aria-modal="true">
           <figure onClick={(e) => e.stopPropagation()}>
-            <img src={selected.src} alt={selected.caption} />
+            <img src={asset(selected.src)} alt={selected.caption} />
             <figcaption>{selected.caption}</figcaption>
             <button className="lightbox-close" onClick={() => setSelected(null)} aria-label="Close">
               ✕

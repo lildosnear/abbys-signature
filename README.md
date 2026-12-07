@@ -25,4 +25,4 @@ This is a **draft** build:
 
 - WhatsApp buttons use a placeholder number (`WHATSAPP_NUMBER` at the top of `src/data/site.js`) until Abby's real number is added.
 - Menu prices are benchmark draft rates, to be confirmed by Abby.
-- Gallery photos are style-inspiration images until Abby's own portfolio photos are ready.
+- The gallery now shows Abby's own work photos (added 2026-12-08). Still to come from Abby: salon interior photos and her social media links.

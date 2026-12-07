@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { waLink, DEFAULT_WA_MESSAGE } from '../data/site.js'
+import { waLink, DEFAULT_WA_MESSAGE, asset } from '../data/site.js'
 
 const LINKS = [
   ['Services', '#services'],
@@ -14,7 +14,7 @@ export default function Header() {
   return (
     <header className="site-header">
       <a className="wordmark" href="#top" onClick={() => setOpen(false)}>
-        Abby&rsquo;s <span>Signatures</span>
+        <img className="header-logo" src={asset('images/logo.png')} alt="Abby's Signatures — Nail Salon" />
       </a>
       <button
         className="menu-toggle"
