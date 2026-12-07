@@ -54,6 +54,9 @@ export default function BookingForm({ selectedService, onServiceChange, status }
       <p className="section-sub">
         Fill this in and we will open WhatsApp with your booking ready to send.
       </p>
+      <p className="section-sub">
+        Please arrive on time: a 15 to 20 minute grace period applies to all appointments, and arrivals after that carry a ₦5,000 lateness fee.
+      </p>
 
       <form className="booking-form" onSubmit={submit}>
         <label>

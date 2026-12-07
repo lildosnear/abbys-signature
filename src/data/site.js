@@ -86,6 +86,10 @@ export const FAQS = [
     a: 'Yes — appointments are secured with a ₦5,000 booking fee. After making payment, kindly send your booking details to our WhatsApp so we can confirm your slot.',
   },
   {
+    q: 'What happens if I arrive late?',
+    a: 'A 15 to 20 minute grace period is allowed for all appointments. Clients arriving after the grace period will incur an additional ₦5,000 lateness fee. Please endeavour to arrive on time to avoid extra charges and disruptions to other bookings. Thank you for choosing Abby’s Signature.',
+  },
+  {
     q: 'How long does a full set take?',
     a: 'A Minimal Set takes 1 hour 30 minutes, a Luxury Acrylic Set 1 hour 45 minutes, and a Signature Acrylic Set 2 hours 15 minutes. Each service shows its time on the menu.',
   },
