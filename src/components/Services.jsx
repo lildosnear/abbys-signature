@@ -9,7 +9,7 @@ export default function Services({ onBook }) {
     <section className="section" id="services">
       <p className="eyebrow center">The Menu</p>
       <h2 className="section-title">Services &amp; Prices</h2>
-      <p className="section-sub">Draft rates — confirmed with you before your appointment begins.</p>
+      <p className="section-sub">Real prices — your final quote is confirmed with you before your appointment begins.</p>
 
       <div className="tabs" role="tablist">
         {SERVICE_CATEGORIES.map((c) => (
