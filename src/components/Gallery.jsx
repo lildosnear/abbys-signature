@@ -37,7 +37,7 @@ export default function Gallery() {
     <section className="section gallery-section" id="gallery">
       <p className="eyebrow center">The Work</p>
       <h2 className="section-title">Recent Work</h2>
-      <p className="section-sub">Real sets by Abby — hover to feel the depth, tap any photo to enlarge.</p>
+      <p className="section-sub">Real sets by Abby. Hover to feel the depth and tap any photo to enlarge.</p>
 
       <div className="gallery-grid">
         {GALLERY.map((g) => (

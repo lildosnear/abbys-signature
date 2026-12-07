@@ -13,7 +13,7 @@ export default function App() {
 
   const handleBook = (serviceName) => {
     setSelectedService(serviceName)
-    setStatus(`${serviceName} selected — now pick your date and time.`)
+    setStatus(`${serviceName} selected. Now pick your date and time.`)
     bookingRef.current?.scrollIntoView({ behavior: 'smooth' })
   }
 

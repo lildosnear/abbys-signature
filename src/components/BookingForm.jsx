@@ -43,7 +43,7 @@ export default function BookingForm({ selectedService, onServiceChange, status }
       setCopied(true)
       setTimeout(() => setCopied(false), 2500)
     } catch {
-      setError('Copy did not work in this browser — the WhatsApp button will carry the same details.')
+      setError('Copy did not work in this browser. The WhatsApp button will carry the same details.')
     }
   }
 

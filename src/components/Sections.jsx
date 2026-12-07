@@ -10,7 +10,7 @@ function SocialIcon({ icon, label, href }) {
       target={isPlaceholder ? undefined : '_blank'}
       rel={isPlaceholder ? undefined : 'noreferrer'}
       aria-label={label}
-      title={isPlaceholder ? `${label} — link coming soon` : label}
+      title={isPlaceholder ? `${label}, link coming soon` : label}
       onClick={isPlaceholder ? (e) => e.preventDefault() : undefined}
     >
       <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
@@ -31,12 +31,12 @@ export function About() {
         <h2 className="section-title left">A signature is personal. So are your nails.</h2>
         <p>
           Abby&rsquo;s Signatures began with a simple belief: a nail appointment should never feel
-          rushed or ordinary. Every set that leaves the salon carries a name — Abby&rsquo;s — and
+          rushed or ordinary. Every set that leaves the salon carries a name, Abby&rsquo;s, and
           that means clean tools, honest prices and work finished with pride.
         </p>
         <p>
           From a classic manicure to a full custom set, we take the time to understand your hands,
-          your style and your day — then we make it beautiful.
+          your style and your day, then we make it beautiful.
         </p>
         <a className="btn btn-gold" href="#book">Book Your Visit</a>
       </div>
@@ -49,7 +49,7 @@ export function Groups() {
     <section className="groups-band">
       <h2>Bring your favourite people</h2>
       <p>
-        Birthdays, bridal showers, girls&rsquo; days out — book the salon for your group and let
+        Birthdays, bridal showers, girls&rsquo; days out. Book the salon for your group and let
         us take care of everyone at once.
       </p>
       <a
@@ -85,7 +85,7 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="footer-logo">
-        <img src={asset('images/logo.png')} alt="Abby's Signatures — Nail Salon" />
+        <img src={asset('images/logo.png')} alt="Abby's Signatures" />
       </div>
       <p>37, Oluwaga Bustop, Ayobo, Lagos State, Nigeria · Bookings and enquiries on WhatsApp.</p>
       <div className="socials">

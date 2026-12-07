@@ -14,7 +14,7 @@ export default function Header() {
   return (
     <header className="site-header">
       <a className="wordmark" href="#top" onClick={() => setOpen(false)}>
-        <img className="header-logo" src={asset('images/logo.png')} alt="Abby's Signatures — Nail Salon" />
+        <img className="header-logo" src={asset('images/logo.png')} alt="Abby's Signatures" />
       </a>
       <button
         className="menu-toggle"

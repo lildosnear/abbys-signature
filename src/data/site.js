@@ -47,7 +47,7 @@ export const SERVICE_CATEGORIES = [
     id: 'toe-services',
     label: 'Toe Services',
     services: [
-      { name: 'Stick-On Toes', duration: '30 min', price: 5000, blurb: 'Custom-fitted artificial tips applied to natural toenails for a neat and stylish finish.' },
+      { name: 'Stick On Toes', duration: '30 min', price: 5000, blurb: 'Custom fitted artificial tips applied to natural toenails for a neat and stylish finish.' },
       { name: 'Acrylic Toes (Plain)', duration: '45 min', price: 10000, blurb: 'Acrylic toenail extensions finished with a clean, simple colour.' },
       { name: 'Acrylic Toes (Design)', duration: '1 hr', price: 15000, blurb: 'Beautiful acrylic toenail extensions with customised designs.' },
       { name: 'Gel on Toes', duration: '30 min', price: 3000, blurb: 'Gel polish application on natural toenails for a smooth, glossy finish.' },
@@ -63,9 +63,9 @@ export const SERVICE_CATEGORIES = [
   },
   {
     id: 'add-ons',
-    label: 'Add-On Services',
+    label: 'Add On Services',
     services: [
-      { name: 'Extra Add-Ons', duration: '20 min', price: 5000, blurb: 'Additional nail art, charms, rhinestones, chrome, 3D designs and other custom details.' },
+      { name: 'Extra Add Ons', duration: '20 min', price: 5000, blurb: 'Additional nail art, charms, rhinestones, chrome, 3D designs and other custom details.' },
       { name: 'Soak Off', duration: '35 min', price: 5000, blurb: 'Gentle removal of an existing set.' },
     ],
   },
@@ -90,7 +90,7 @@ export const GALLERY = [
 export const FAQS = [
   {
     q: 'How do I book an appointment?',
-    a: 'Use the booking form on this page or tap any WhatsApp button — your booking opens in WhatsApp with the details already written. Just press send.',
+    a: 'Use the booking form on this page or tap any WhatsApp button. Your booking opens in WhatsApp with the details already written. Just press send.',
   },
   {
     q: 'Where is the salon?',
@@ -98,7 +98,7 @@ export const FAQS = [
   },
   {
     q: 'Is there a booking fee?',
-    a: 'Yes — appointments are secured with a ₦5,000 booking fee. After making payment, kindly send your booking details to our WhatsApp so we can confirm your slot.',
+    a: 'Yes. Appointments are secured with a ₦5,000 booking fee. After making payment, kindly send your booking details to our WhatsApp so we can confirm your slot.',
   },
   {
     q: 'What happens if I arrive late?',
@@ -110,10 +110,10 @@ export const FAQS = [
   },
   {
     q: 'Do you take group or bridal bookings?',
-    a: 'Yes — birthdays, bridal parties and girls’ days out are welcome. Message us on WhatsApp with your group size and date and we will plan it with you.',
+    a: 'Yes. Birthdays, bridal parties and girls’ days out are welcome. Message us on WhatsApp with your group size and date and we will plan it with you.',
   },
   {
     q: 'Are the prices on the site final?',
-    a: 'Prices marked “from” depend on length and design. Your final price is always confirmed with you before your appointment starts — no surprises.',
+    a: 'Prices marked “from” depend on length and design. Your final price is always confirmed with you before your appointment starts. No surprises.',
   },
 ]
