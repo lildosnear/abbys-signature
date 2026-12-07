@@ -28,3 +28,4 @@ This is a **draft** build:
 - The gallery now shows Abby's own work photos (added 2026-12-08). Still to come from Abby: salon interior photos and her social media links.
 
 Live preview: https://lildosnear.github.io/abbys-signature/
+Status: live since 2026-12-08.
