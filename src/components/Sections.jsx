@@ -67,7 +67,7 @@ export function Footer() {
       <p className="wordmark light">
         Abby&rsquo;s <span>Signature</span>
       </p>
-      <p>Lagos, Nigeria · Message us on WhatsApp for the exact address, opening hours and appointments.</p>
+      <p>37, Oluwaga Bustop, Ayobo, Lagos State, Nigeria · Bookings and enquiries on WhatsApp.</p>
       <nav className="footer-nav">
         <a href="#services">Services</a>
         <a href="#gallery">Gallery</a>
