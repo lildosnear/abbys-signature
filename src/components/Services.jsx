@@ -1,30 +1,12 @@
 import { useState } from 'react'
 import { SERVICE_CATEGORIES, formatPrice } from '../data/site.js'
 
-function ServiceCard({ service, onBook }) {
-  return (
-    <article className="service-card">
-      <div className="service-top">
-        <h3>{service.name}</h3>
-        <span className="price">{formatPrice(service)}</span>
-      </div>
-      <p>{service.blurb}</p>
-      <div className="service-bottom">
-        <span className="duration">{service.duration}</span>
-        <button className="book-link" onClick={() => onBook(service.name)}>
-          Book this service →
-        </button>
-      </div>
-    </article>
-  )
-}
-
 export default function Services({ onBook }) {
   const [active, setActive] = useState('all')
-  const shown =
+  const shownServices =
     active === 'all'
-      ? SERVICE_CATEGORIES
-      : SERVICE_CATEGORIES.filter((c) => c.id === active)
+      ? SERVICE_CATEGORIES.flatMap((c) => c.services)
+      : SERVICE_CATEGORIES.find((c) => c.id === active).services
 
   return (
     <section className="section" id="services">
@@ -54,16 +36,23 @@ export default function Services({ onBook }) {
         ))}
       </div>
 
-      {shown.map((c) => (
-        <div key={c.id}>
-          {active === 'all' && <h3 className="service-group-title">{c.label}</h3>}
-          <div className="service-grid">
-            {c.services.map((s) => (
-              <ServiceCard key={s.name} service={s} onBook={onBook} />
-            ))}
-          </div>
-        </div>
-      ))}
+      <div className="service-grid">
+        {shownServices.map((s) => (
+          <article className="service-card" key={s.name}>
+            <div className="service-top">
+              <h3>{s.name}</h3>
+              <span className="price">{formatPrice(s)}</span>
+            </div>
+            <p>{s.blurb}</p>
+            <div className="service-bottom">
+              <span className="duration">{s.duration}</span>
+              <button className="book-link" onClick={() => onBook(s.name)}>
+                Book this service →
+              </button>
+            </div>
+          </article>
+        ))}
+      </div>
     </section>
   )
 }
