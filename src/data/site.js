@@ -19,7 +19,7 @@ export const DEFAULT_WA_MESSAGE = "Hi Abby's Signatures! I'd like to book an app
 // Until then the footer icons for these three are placeholders (they render
 // but do not navigate). WhatsApp needs no entry — it uses WHATSAPP_NUMBER.
 export const SOCIAL_LINKS = {
-  tiktok: '',
+  tiktok: 'https://www.tiktok.com/@abbysignatures21',
   instagram: '',
   facebook: '',
 }
