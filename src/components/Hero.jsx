@@ -1,5 +1,5 @@
-import { useRef } from 'react'
-import { waLink, DEFAULT_WA_MESSAGE, asset } from '../data/site.js'
+import { useRef, useState } from 'react'
+import { waLink, DEFAULT_WA_MESSAGE, asset, HERO_VIDEOS } from '../data/site.js'
 
 const PILLARS = [
   { title: 'Hygiene First', text: 'Tools sterilised to medical grade, single use files only. Clean is non-negotiable.' },
@@ -10,6 +10,15 @@ const PILLARS = [
 
 export default function Hero() {
   const photoRef = useRef(null)
+  const [current, setCurrent] = useState(0)
+  const [autoplay] = useState(
+    () =>
+      typeof window === 'undefined' ||
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  )
+  const video = HERO_VIDEOS[current]
+
+  const next = () => setCurrent((c) => (c + 1) % HERO_VIDEOS.length)
 
   const tilt = (e) => {
     const el = photoRef.current
@@ -43,7 +52,19 @@ export default function Hero() {
           </div>
         </div>
         <div className="hero-photo" ref={photoRef} onMouseMove={tilt} onMouseLeave={untilt}>
-          <img src={asset('images/work-1.jpg')} alt="Cherry pop stiletto set by Abby's Signatures" />
+          <video
+            key={video.src}
+            className="hero-video"
+            src={asset(video.src)}
+            poster={asset(video.poster)}
+            autoPlay={autoplay}
+            controls={!autoplay}
+            muted
+            playsInline
+            preload="auto"
+            onEnded={next}
+            aria-label="Recent nail sets by Abby's Signatures"
+          />
         </div>
       </section>
       <section className="pillars">

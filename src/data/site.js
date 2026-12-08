@@ -76,9 +76,18 @@ export const ALL_SERVICES = SERVICE_CATEGORIES.flatMap((c) => c.services)
 export const formatPrice = (s) => `${s.from ? 'from ' : ''}₦${s.price.toLocaleString('en-NG')}`
 
 // ─── Gallery ─────────────────────────────────────────────────────────────────
-// Abby's real work. More photos (and videos) can be added here — give a video
-// entry type: 'video' with an mp4 src when they arrive.
+// Abby's real work. Videos sit at the top of the gallery and also rotate
+// through the hero. Add more entries here as new photos and videos arrive.
+export const HERO_VIDEOS = [
+  { src: 'videos/set-flame.mp4', poster: 'images/poster-flame.jpg' },
+  { src: 'videos/set-polka.mp4', poster: 'images/poster-polka.jpg' },
+  { src: 'videos/set-pearl.mp4', poster: 'images/poster-pearl.jpg' },
+]
+
 export const GALLERY = [
+  { type: 'video', src: 'videos/set-flame.mp4', poster: 'images/poster-flame.jpg', caption: 'Flame Art Stiletto Set' },
+  { type: 'video', src: 'videos/set-polka.mp4', poster: 'images/poster-polka.jpg', caption: 'Lemon Polka Dot French Set' },
+  { type: 'video', src: 'videos/set-pearl.mp4', poster: 'images/poster-pearl.jpg', caption: 'Pearl and Gold French Set' },
   { type: 'image', src: 'images/work-1.jpg', caption: 'Cherry Pop Stiletto Set' },
   { type: 'image', src: 'images/work-2.jpg', caption: 'Classic Pink French Set' },
   { type: 'image', src: 'images/work-3.jpg', caption: 'Pink Chrome Set' },

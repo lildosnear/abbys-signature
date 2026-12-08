@@ -95,8 +95,8 @@ img { max-width: 100%; display: block; }
 .hero h1 em { font-family: 'Great Vibes', cursive; font-style: normal; color: var(--rose); font-size: 1.25em; }
 .hero-sub { margin: 1.4rem 0 2rem; font-size: 1.15rem; color: var(--muted); max-width: 34rem; }
 .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
-.hero-photo img {
-  width: 100%; height: 540px; object-fit: cover;
+.hero-photo img, .hero-photo video {
+  width: 100%; height: 540px; object-fit: cover; display: block;
   border-radius: 999px 999px 28px 28px;
   border: 6px solid #fff; box-shadow: 0 24px 50px rgba(183, 110, 121, 0.25);
 }
@@ -153,6 +153,13 @@ img { max-width: 100%; display: block; }
   position: relative; background: none; font-family: inherit;
 }
 .gallery-item img { width: 100%; height: 280px; object-fit: cover; transition: transform 0.35s ease; }
+.gallery-item video { width: 100%; height: 280px; object-fit: cover; display: block; }
+.play-badge {
+  position: absolute; top: 0.7rem; right: 0.7rem; z-index: 2;
+  background: rgba(46, 32, 30, 0.55); color: #fff; font-style: normal;
+  font-size: 0.68rem; line-height: 1; padding: 0.42rem 0.55rem;
+  border-radius: 999px; transform: translateZ(30px);
+}
 .gallery-item:hover img { transform: scale(1.05); }
 .gallery-item span {
   position: absolute; left: 0; right: 0; bottom: 0; padding: 1.6rem 1rem 0.7rem;
@@ -165,6 +172,7 @@ img { max-width: 100%; display: block; }
 }
 .lightbox figure { position: relative; max-width: 560px; width: 100%; }
 .lightbox img { width: 100%; max-height: 76vh; object-fit: contain; border-radius: 14px; }
+.lightbox video { width: 100%; max-height: 76vh; border-radius: 14px; display: block; background: #000; }
 .lightbox figcaption { color: #fff; text-align: center; margin-top: 0.9rem; font-size: 1.05rem; }
 .lightbox-close {
   position: absolute; top: -14px; right: -14px; width: 38px; height: 38px;
@@ -239,7 +247,7 @@ img { max-width: 100%; display: block; }
 /* Mobile */
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; padding-top: 3rem; }
-  .hero-photo img { height: 420px; }
+  .hero-photo img, .hero-photo video { height: 420px; }
   .pillars { grid-template-columns: 1fr 1fr; }
   .about { grid-template-columns: 1fr; }
   .menu-toggle { display: block; }
@@ -290,7 +298,7 @@ body.anim-ready .reveal.in { opacity: 1; transform: none; }
 }
 .hero-copy, .hero-photo { position: relative; z-index: 1; }
 .hero-photo { transition: transform 0.35s ease-out; transform-style: preserve-3d; }
-.hero-photo img { animation: floaty 7s ease-in-out infinite; }
+.hero-photo img, .hero-photo video { animation: floaty 7s ease-in-out infinite; }
 @keyframes floaty {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-11px); }
