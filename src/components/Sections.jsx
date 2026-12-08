@@ -1,8 +1,22 @@
+import { useEffect, useRef, useState } from 'react'
 import { siWhatsapp, siTiktok, siInstagram, siFacebook } from 'simple-icons'
 import { FAQS, waLink, DEFAULT_WA_MESSAGE, SOCIAL_LINKS, asset } from '../data/site.js'
 
 function SocialIcon({ icon, label, href }) {
   const isPlaceholder = !href || href === '#'
+  const [showTip, setShowTip] = useState(false)
+  const tipTimer = useRef(null)
+
+  useEffect(() => () => { if (tipTimer.current) clearTimeout(tipTimer.current) }, [])
+
+  const handleClick = (e) => {
+    if (!isPlaceholder) return
+    e.preventDefault()
+    setShowTip(true)
+    if (tipTimer.current) clearTimeout(tipTimer.current)
+    tipTimer.current = setTimeout(() => setShowTip(false), 2200)
+  }
+
   return (
     <a
       className="social-btn"
@@ -11,11 +25,14 @@ function SocialIcon({ icon, label, href }) {
       rel={isPlaceholder ? undefined : 'noreferrer'}
       aria-label={label}
       title={isPlaceholder ? `${label}, link coming soon` : label}
-      onClick={isPlaceholder ? (e) => e.preventDefault() : undefined}
+      onClick={handleClick}
     >
       <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
         <path d={icon.path} />
       </svg>
+      {isPlaceholder && showTip && (
+        <span className="social-tip" role="status">Coming soon</span>
+      )}
     </a>
   )
 }

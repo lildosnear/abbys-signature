@@ -266,12 +266,32 @@ img { max-width: 100%; display: block; }
 .footer-note { font-size: 0.85rem; color: #c9aca2; margin-top: 1.8rem; }
 .socials { display: flex; justify-content: center; gap: 0.9rem; margin-top: 1.4rem; }
 .social-btn {
+  position: relative;
   width: 44px; height: 44px; border-radius: 50%;
   border: 1px solid var(--gold-soft); color: var(--gold-soft);
   display: inline-flex; align-items: center; justify-content: center;
   transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 .social-btn:hover { background: var(--gold); border-color: var(--gold); color: #fff; transform: translateY(-2px); }
+.social-tip {
+  position: absolute; left: 50%; bottom: calc(100% + 10px);
+  transform: translateX(-50%);
+  background: var(--ink); color: var(--cream);
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em;
+  padding: 0.32rem 0.65rem; border-radius: 999px;
+  white-space: nowrap; pointer-events: none; z-index: 5;
+  box-shadow: 0 8px 20px rgba(70, 50, 46, 0.28);
+  animation: social-tip-in 0.18s ease-out;
+}
+.social-tip::after {
+  content: ''; position: absolute; left: 50%; top: 100%;
+  transform: translateX(-50%);
+  border: 5px solid transparent; border-top-color: var(--ink);
+}
+@keyframes social-tip-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(4px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
 
 /* WhatsApp float */
 .wa-float {
