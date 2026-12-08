@@ -20,7 +20,7 @@ export const DEFAULT_WA_MESSAGE = "Hi Abby's Signatures! I'd like to book an app
 // but do not navigate). WhatsApp needs no entry — it uses WHATSAPP_NUMBER.
 export const SOCIAL_LINKS = {
   tiktok: 'https://www.tiktok.com/@abbysignatures21',
-  instagram: '',
+  instagram: 'https://www.instagram.com/abbyssignatures01',
   facebook: '',
 }
 
