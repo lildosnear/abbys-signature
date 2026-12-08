@@ -19,13 +19,11 @@ npm run preview  # preview the production build
 - `src/components/` — Header, Hero, Services, Gallery, BookingForm, Sections (About, Groups, FAQ, Footer).
 - `public/images/` — site photography.
 
-## Draft status
+## Status
 
-This is a **draft** build:
-
-- WhatsApp buttons use a placeholder number (`WHATSAPP_NUMBER` at the top of `src/data/site.js`) until Abby's real number is added.
-- Menu prices are benchmark draft rates, to be confirmed by Abby.
-- The gallery now shows Abby's own work photos (added 2026-12-08). Still to come from Abby: salon interior photos and her social media links.
+- WhatsApp buttons use the number Abby supplied, set in `WHATSAPP_NUMBER` at the top of `src/data/site.js`.
+- Menu prices are Abby's real prices, added 2026-12-07.
+- The gallery shows Abby's own work photos and videos (added 2026-12-08). Still to come from Abby: salon interior photos and her social media links.
 
 Live preview: https://lildosnear.github.io/abbys-signature/
 Status: live since 2026-12-08. Nav logo updated the same day.
