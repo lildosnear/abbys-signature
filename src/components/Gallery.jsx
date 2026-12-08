@@ -42,7 +42,7 @@ function TiltItem({ item, onOpen }) {
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="none"
           />
           <i className="play-badge">▶</i>
         </>

@@ -13,6 +13,11 @@ export default function BookingForm({ selectedService, onServiceChange, status }
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }))
 
+  const now = new Date()
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(
+    now.getDate()
+  ).padStart(2, '0')}`
+
   const addFiles = (fileList) => {
     const picked = Array.from(fileList || []).filter(
       (f) => f.type.startsWith('image/') || f.type.startsWith('video/')
@@ -95,11 +100,11 @@ export default function BookingForm({ selectedService, onServiceChange, status }
       <form className="booking-form" onSubmit={submit}>
         <label>
           Your name
-          <input type="text" value={form.name} onChange={set('name')} placeholder="e.g. Adaeze O." required />
+          <input type="text" value={form.name} onChange={set('name')} placeholder="e.g. Adaeze O." autoComplete="name" required />
         </label>
         <label>
           Phone number
-          <input type="tel" value={form.phone} onChange={set('phone')} placeholder="e.g. 0803 000 0000" />
+          <input type="tel" value={form.phone} onChange={set('phone')} placeholder="e.g. 0803 000 0000" autoComplete="tel" inputMode="tel" />
         </label>
         <label>
           Service
@@ -113,7 +118,7 @@ export default function BookingForm({ selectedService, onServiceChange, status }
         <div className="form-row">
           <label>
             Date
-            <input type="date" value={form.date} onChange={set('date')} required />
+            <input type="date" value={form.date} onChange={set('date')} min={today} required />
           </label>
           <label>
             Time

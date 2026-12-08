@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { waLink, DEFAULT_WA_MESSAGE, asset, HERO_VIDEOS } from '../data/site.js'
 
 const PILLARS = [
@@ -10,15 +10,51 @@ const PILLARS = [
 
 export default function Hero() {
   const photoRef = useRef(null)
+  const videoRef = useRef(null)
   const [current, setCurrent] = useState(0)
-  const [autoplay] = useState(
-    () =>
-      typeof window === 'undefined' ||
-      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  )
+  const [userPaused, setUserPaused] = useState(false)
+  // Autoplay only when motion is welcome and the connection can afford it:
+  // on slow networks or data saver the poster shows with a play button.
+  const [autoplay] = useState(() => {
+    if (typeof window === 'undefined') return true
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
+    const c = navigator.connection
+    if (c && (c.saveData || ['slow-2g', '2g', '3g'].includes(c.effectiveType))) return false
+    return true
+  })
   const video = HERO_VIDEOS[current]
 
   const next = () => setCurrent((c) => (c + 1) % HERO_VIDEOS.length)
+
+  // Pause the hero video while it is scrolled off screen (saves data/battery).
+  useEffect(() => {
+    const v = videoRef.current
+    if (!v || !autoplay) return
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          if (!userPaused) v.play().catch(() => {})
+        } else {
+          v.pause()
+        }
+      },
+      { threshold: 0.2 }
+    )
+    io.observe(v)
+    return () => io.disconnect()
+  }, [autoplay, userPaused, current])
+
+  const togglePlay = () => {
+    const v = videoRef.current
+    if (!v) return
+    if (userPaused) {
+      v.play().catch(() => {})
+      setUserPaused(false)
+    } else {
+      v.pause()
+      setUserPaused(true)
+    }
+  }
 
   const tilt = (e) => {
     const el = photoRef.current
@@ -54,6 +90,7 @@ export default function Hero() {
         <div className="hero-photo" ref={photoRef} onMouseMove={tilt} onMouseLeave={untilt}>
           <video
             key={video.src}
+            ref={videoRef}
             className="hero-video"
             src={asset(video.src)}
             poster={asset(video.poster)}
@@ -65,6 +102,16 @@ export default function Hero() {
             onEnded={next}
             aria-label="Recent nail sets by Abby's Signatures"
           />
+          {autoplay && (
+            <button
+              type="button"
+              className="hero-video-toggle"
+              onClick={togglePlay}
+              aria-label={userPaused ? 'Play the videos' : 'Pause the videos'}
+            >
+              {userPaused ? '▶' : '❚❚'}
+            </button>
+          )}
         </div>
       </section>
       <section className="pillars">
