@@ -35,7 +35,7 @@ img { max-width: 100%; display: block; }
 }
 .wordmark span { color: var(--gold); }
 .wordmark.light { color: #fff; }
-.header-logo { height: 52px; width: auto; mix-blend-mode: multiply; }
+.header-logo { height: 52px; width: auto; }
 .footer-logo {
   display: inline-block; background: #faf0e6; border-radius: 18px;
   padding: 1rem 1.6rem; margin-bottom: 0.4rem;
@@ -47,8 +47,9 @@ img { max-width: 100%; display: block; }
   position: sticky; top: 0; z-index: 40;
   display: flex; align-items: center; justify-content: space-between;
   padding: 0.9rem 5vw;
-  background: rgba(255, 249, 245, 0.94);
-  backdrop-filter: blur(8px);
+  /* Solid cream matched exactly to the nav logo's background (#f9efe5), so
+     the logo melts into the bar with no visible box. */
+  background: #f9efe5;
   border-bottom: 1px solid var(--line);
 }
 .menu-toggle {
@@ -285,7 +286,7 @@ img { max-width: 100%; display: block; }
   .nav {
     display: none; position: absolute; top: 100%; left: 0; right: 0;
     flex-direction: column; align-items: stretch; gap: 0;
-    background: var(--cream); border-bottom: 1px solid var(--line); padding: 0.6rem 5vw 1.1rem;
+    background: #f9efe5; border-bottom: 1px solid var(--line); padding: 0.6rem 5vw 1.1rem;
   }
   .nav.open { display: flex; }
   .nav a { padding: 0.65rem 0; }
